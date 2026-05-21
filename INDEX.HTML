@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Local Job Connector</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      background: #f4f7fb;
+      color: #222;
+    }
+
+    header {
+      background: #0f172a;
+      color: white;
+      padding: 20px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 28px;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      margin-left: 20px;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      color: #38bdf8;
+    }
+
+    .hero {
+      background: linear-gradient(rgba(15,23,42,0.8), rgba(15,23,42,0.8)), url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=1200');
+      background-size: cover;
+      background-position: center;
+      height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: white;
+      padding: 20px;
+    }
+
+    .hero-content h1 {
+      font-size: 60px;
+      margin-bottom: 20px;
+    }
+
+    .hero-content p {
+      font-size: 20px;
+      margin-bottom: 30px;
+    }
+
+    .search-box {
+      background: white;
+      padding: 15px;
+      border-radius: 12px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .search-box input,
+    .search-box select {
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      min-width: 220px;
+    }
+
+    .btn {
+      background: #38bdf8;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      font-weight: 600;
+    }
+
+    .btn:hover {
+      background: #0284c7;
+    }
+
+    section {
+      padding: 70px 8%;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 50px;
+    }
+
+    .section-title h2 {
+      font-size: 38px;
+      color: #0f172a;
+    }
+
+    .jobs-grid,
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+
+    .job-card,
+    .category-card {
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+      transition: 0.3s;
+    }
+
+    .job-card:hover,
+    .category-card:hover {
+      transform: translateY(-5px);
+    }
+
+    .job-card h3 {
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+
+    .job-card p {
+      margin-bottom: 8px;
+      color: #555;
+    }
+
+    .category-card {
+      text-align: center;
+    }
+
+    .category-card h3 {
+      margin-top: 15px;
+      color: #0f172a;
+    }
+
+    .stats {
+      background: #0f172a;
+      color: white;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      text-align: center;
+    }
+
+    .stat-box h2 {
+      font-size: 45px;
+      color: #38bdf8;
+    }
+
+    .about {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 40px;
+      align-items: center;
+    }
+
+    .about img {
+      width: 100%;
+      border-radius: 20px;
+    }
+
+    .contact-form {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      max-width: 700px;
+      margin: auto;
+    }
+
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 14px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      border: 1px solid #ddd;
+    }
+
+    footer {
+      background: #0f172a;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    @media(max-width: 768px) {
+      .hero-content h1 {
+        font-size: 38px;
+      }
+
+      nav {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">Local Job Connector</div>
+
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#jobs">Find Jobs</a>
+      <a href="#categories">Categories</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+      <a href="#login">Login</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <h1>Find Local Jobs Near You</h1>
+      <p>Connecting local talent with trusted employers.</p>
+
+      <div class="search-box">
+        <input type="text" placeholder="Job Title">
+        <input type="text" placeholder="Location">
+        <select>
+          <option>Job Type</option>
+          <option>Full Time</option>
+          <option>Part Time</option>
+          <option>Remote</option>
+          <option>Internship</option>
+        </select>
+        <button class="btn">Search Jobs</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="jobs">
+    <div class="section-title">
+      <h2>Featured Jobs</h2>
+    </div>
+
+    <div class="jobs-grid">
+      <div class="job-card">
+        <h3>Software Developer</h3>
+        <p>📍 Quetta</p>
+        <p>💰 Rs. 80,000</p>
+        <p>🕒 Full Time</p>
+        <button class="btn">Apply Now</button>
+      </div>
+
+      <div class="job-card">
+        <h3>Graphic Designer</h3>
+        <p>📍 Islamabad</p>
+        <p>💰 Rs. 60,000</p>
+        <p>🕒 Remote</p>
+        <button class="btn">Apply Now</button>
+      </div>
+
+      <div class="job-card">
+        <h3>Teacher</h3>
+        <p>📍 Lahore</p>
+        <p>💰 Rs. 50,000</p>
+        <p>🕒 Part Time</p>
+        <button class="btn">Apply Now</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="stats-grid">
+      <div class="stat-box">
+        <h2>500+</h2>
+        <p>Active Jobs</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>200+</h2>
+        <p>Companies</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>10K+</h2>
+        <p>Job Seekers</p>
+      </div>
+
+      <div class="stat-box">
+        <h2>1500+</h2>
+        <p>Jobs Filled</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="categories">
+    <div class="section-title">
+      <h2>Job Categories</h2>
+    </div>
+
+    <div class="category-grid">
+      <div class="category-card">
+        <h1>💻</h1>
+        <h3>IT & Software</h3>
+      </div>
+
+      <div class="category-card">
+        <h1>🎓</h1>
+        <h3>Education</h3>
+      </div>
+
+      <div class="category-card">
+        <h1>🏛</h1>
+        <h3>Government</h3>
+      </div>
+
+      <div class="category-card">
+        <h1>📈</h1>
+        <h3>Marketing</h3>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="section-title">
+      <h2>About Us</h2>
+    </div>
+
+    <div class="about">
+      <div>
+        <h2>Helping People Find Better Careers</h2>
+        <p style="margin-top: 20px; line-height: 1.8; color: #555;">
+          Local Job Connector is designed to improve access to local employment opportunities.
+          We connect talented job seekers with trusted employers quickly and professionally.
+        </p>
+      </div>
+
+      <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?q=80&w=1200" alt="About Image">
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="section-title">
+      <h2>Contact Us</h2>
+    </div>
+
+    <div class="contact-form">
+      <input type="text" placeholder="Your Name">
+      <input type="email" placeholder="Your Email">
+      <input type="text" placeholder="Subject">
+      <textarea rows="6" placeholder="Your Message"></textarea>
+
+      <button class="btn">Send Message</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2026 Local Job Connector | All Rights Reserved</p>
+  </footer>
+
+</body>
+</html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
